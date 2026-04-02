@@ -1,0 +1,113 @@
+{
+  "version": "2",
+  "flowTitle": "Inquiry Form Handler",
+  "trigger": {
+    "type": "FORM",
+    "displayName": "Contact Form Submission",
+    "settings": {
+      "description": "",
+      "inputs": [
+        {
+          "id": "name",
+          "title": "Your Name",
+          "description": "How should we address you?",
+          "type": "short_text"
+        },
+        {
+          "id": "email",
+          "title": "Email Address",
+          "description": "Where can we reach you?",
+          "type": "short_text",
+          "format": {
+            "type": "email"
+          }
+        },
+        {
+          "id": "company",
+          "title": "Company",
+          "description": "Optional",
+          "type": "short_text"
+        },
+        {
+          "id": "message",
+          "title": "Tell us about your project",
+          "description": "What are you looking to build?",
+          "type": "long_text"
+        }
+      ],
+      "isEndPageEnabled": false
+    }
+  },
+  "actions": [
+    {
+      "name": "a1b2c3d4-e5f6-7890-1234-567890abcdef",
+      "valid": false,
+      "displayName": "Create Lead in Inquiries",
+      "type": "PIECE",
+      "settings": {
+        "pieceName": "@taskade/automade-internalpiece-taskade",
+        "pieceVersion": "1.0.0",
+        "actionName": "task.create",
+        "input": {
+          "fields": {
+            "@inq01": {
+              "data": {
+                "value": "{{ trigger[\"name\"] }}"
+              },
+              "rank": "0",
+              "fieldId": "@inq01"
+            },
+            "@inq02": {
+              "data": {
+                "value": "{{ trigger[\"email\"] }}"
+              },
+              "rank": "1",
+              "fieldId": "@inq02"
+            },
+            "@inq03": {
+              "data": {
+                "value": "{{ trigger[\"company\"] }}"
+              },
+              "rank": "2",
+              "fieldId": "@inq03"
+            },
+            "@inq04": {
+              "data": {
+                "value": "{{ trigger[\"message\"] }}"
+              },
+              "rank": "3",
+              "fieldId": "@inq04"
+            },
+            "@inq05": {
+              "data": {
+                "value": "opt-new"
+              },
+              "rank": "4",
+              "fieldId": "@inq05"
+            },
+            "@inq06": {
+              "data": {
+                "value": "{{ trigger[\"submittedAt\"] }}"
+              },
+              "rank": "5",
+              "fieldId": "@inq06"
+            }
+          },
+          "content": "New inquiry from {{ trigger[\"name\"] }}",
+          "projectId": {
+            "type": "flow-template-variable-input-type",
+            "id": "vjHT9fEK1dpacDw9"
+          }
+        }
+      }
+    }
+  ],
+  "variables": {
+    "vjHT9fEK1dpacDw9": {
+      "id": "vjHT9fEK1dpacDw9",
+      "rank": "V",
+      "type": "string",
+      "format": "taskade-project-id"
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "version": "2",
+  "flowTitle": "Monthly Portfolio Refresh",
+  "trigger": {
+    "valid": false,
+    "displayName": "First of Every Month",
+    "type": "PIECE_TRIGGER",
+    "settings": {
+      "pieceName": "@taskade/automade-internalpiece-schedule",
+      "pieceVersion": "1.0.0",
+      "triggerName": "schedule.monthly",
+      "input": {}
+    }
+  },
+  "actions": [
+    {
+      "name": "b2c3d4e5-f6a7-8901-2345-678901234567",
+      "valid": true,
+      "displayName": "Generate Portfolio Insights",
+      "type": "PIECE",
+      "settings": {
+        "pieceName": "@taskade/automade-internalpiece-openai",
+        "pieceVersion": "1.0.0",
+        "actionName": "ai.generate",
+        "input": {
+          "input": "Portfolio refresh for this month",
+          "prompt": "Analyze this portfolio workspace and provide: 1) A brief summary of current projects and their status, 2) Key achievements and metrics, 3) Three specific recommendations for portfolio improvements or additions that would strengthen it. Focus on practical, actionable insights."
+        }
+      }
+    },
+    {
+      "name": "c3d4e5f6-a7b8-9012-3456-789012345678",
+      "valid": false,
+      "displayName": "Save Monthly Summary",
+      "type": "PIECE",
+      "settings": {
+        "pieceName": "@taskade/automade-internalpiece-taskade",
+        "pieceVersion": "1.0.0",
+        "actionName": "task.create",
+        "input": {
+          "content": "Monthly Portfolio Review - {{ trigger[\"triggerTime\"] }}",
+          "position": "afterbegin",
+          "projectId": {
+            "type": "flow-template-variable-input-type",
+            "id": "xtSLqPizWfuFNzx4"
+          }
+        }
+      }
+    }
+  ],
+  "variables": {
+    "xtSLqPizWfuFNzx4": {
+      "id": "xtSLqPizWfuFNzx4",
+      "rank": "V",
+      "type": "string",
+      "format": "taskade-project-id"
+    }
+  }
+}
